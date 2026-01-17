@@ -1,9 +1,100 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Analiza</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Analiza</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Analiza Zagrożeń HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .analiza-table { width: 100%; margin: 20px 0; }
+    .analiza-table input { width: 100%; padding: 8px; }
+    .add-row-btn { margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>ANALIZA ZAGROŻEŃ HACCP</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Analiza Zagrożeń HACCP</h2>
+
+    <div class="alert alert-info">
+      Określ punkty krytyczne (CCP) oraz zagrożenia dla każdego etapu produkcji.
+    </div>
+
+    <div class="form-section">
+      <h3>Identyfikacja zagrożeń</h3>
+
+      <table id="analizaTable" class="analiza-table">
+        <thead>
+          <tr>
+            <th>Etap procesu</th>
+            <th>Zagrożenie</th>
+            <th>Typ (F/C/B)*</th>
+            <th>CCP (Tak/Nie)</th>
+            <th>Środki kontroli</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" class="table-input" placeholder="np. Przyjęcie surowców"></td>
+            <td><input type="text" class="table-input" placeholder="np. Bakterie chorobotwórcze"></td>
+            <td><input type="text" class="table-input" placeholder="B/C/F"></td>
+            <td><input type="text" class="table-input" placeholder="Tak/Nie"></td>
+            <td><input type="text" class="table-input" placeholder="Kontrola dostawców"></td>
+            <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="add-row-btn" onclick="addAnalizaRow()">+ Dodaj kolejne zagrożenie</button>
+      <button type="button" onclick="saveAnaliza()">Zapisz analizę</button>
+      <button type="button" class="secondary" onclick="HaccpApp.exportData('analiza_table')">Eksportuj</button>
+      <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+
+      <p style="font-size: 12px; color: #666; margin-top: 20px;">
+        * F - Fizyczne, C - Chemiczne, B - Biologiczne
+      </p>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    function addAnalizaRow() {
+      const table = document.getElementById('analizaTable');
+      const tbody = table.querySelector('tbody');
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td><input type="text" class="table-input" placeholder="Etap procesu"></td>
+        <td><input type="text" class="table-input" placeholder="Zagrożenie"></td>
+        <td><input type="text" class="table-input" placeholder="B/C/F"></td>
+        <td><input type="text" class="table-input" placeholder="Tak/Nie"></td>
+        <td><input type="text" class="table-input" placeholder="Środki kontroli"></td>
+        <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+      `;
+    }
+
+    function saveAnaliza() {
+      HaccpApp.saveTable('analizaTable', 'analiza');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.loadTable('analizaTable', 'analiza', 5);
+    });
+  </script>
+</body>
+</html>

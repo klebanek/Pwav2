@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#007380"/>
+  <text x="256" y="256" font-size="120" fill="white" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="bold">HACCP</text>
+  <circle cx="256" cy="140" r="80" fill="none" stroke="white" stroke-width="8"/>
+  <path d="M 200 380 L 256 320 L 312 380" fill="none" stroke="white" stroke-width="8"/>
+</svg>

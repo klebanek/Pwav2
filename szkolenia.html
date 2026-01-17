@@ -1,9 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Szkolenia</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Szkolenia</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Szkolenia Pracowników - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>SZKOLENIA PRACOWNIKÓW</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Szkolenia Pracowników</h2>
+
+    <div class="alert alert-info">
+      Dokumentuj wszystkie szkolenia z zakresu HACCP, GHP/GMP oraz bezpieczeństwa żywności.
+    </div>
+
+    <div class="form-section">
+      <h3>Rejestr szkoleń</h3>
+
+      <table id="szkoleniaTable">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Temat szkolenia</th>
+            <th>Imię i nazwisko</th>
+            <th>Stanowisko</th>
+            <th>Prowadzący</th>
+            <th>Czas trwania (h)</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="date" class="table-input"></td>
+            <td><input type="text" class="table-input" placeholder="np. HACCP podstawy"></td>
+            <td><input type="text" class="table-input" placeholder="Imię Nazwisko"></td>
+            <td><input type="text" class="table-input" placeholder="Stanowisko"></td>
+            <td><input type="text" class="table-input" placeholder="Trener"></td>
+            <td><input type="number" class="table-input" placeholder="8"></td>
+            <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" onclick="addSzkoleniaRow()">+ Dodaj uczestnika szkolenia</button>
+      <button type="button" onclick="saveSzkolenia()">Zapisz rejestr</button>
+      <button type="button" class="secondary" onclick="HaccpApp.exportData('szkolenia_table')">Eksportuj</button>
+      <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+    </div>
+
+    <div class="form-section">
+      <form id="szkoleniaForm">
+        <div class="form-group">
+          <label for="plan">Plan szkoleń na rok:</label>
+          <textarea id="plan" name="plan" rows="6" placeholder="Zaplanowane szkolenia, terminy, tematyka..."></textarea>
+        </div>
+        <button type="submit">Zapisz plan szkoleń</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    function addSzkoleniaRow() {
+      const table = document.getElementById('szkoleniaTable');
+      const tbody = table.querySelector('tbody');
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td><input type="date" class="table-input"></td>
+        <td><input type="text" class="table-input" placeholder="Temat"></td>
+        <td><input type="text" class="table-input" placeholder="Imię Nazwisko"></td>
+        <td><input type="text" class="table-input" placeholder="Stanowisko"></td>
+        <td><input type="text" class="table-input" placeholder="Prowadzący"></td>
+        <td><input type="number" class="table-input" placeholder="8"></td>
+        <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+      `;
+    }
+
+    function saveSzkolenia() {
+      HaccpApp.saveTable('szkoleniaTable', 'szkolenia');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('szkoleniaForm', 'szkolenia');
+      HaccpApp.loadTable('szkoleniaTable', 'szkolenia', 6);
+    });
+  </script>
+</body>
+</html>

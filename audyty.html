@@ -1,9 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Audyty</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Audyty</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Audyty i Weryfikacja - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>AUDYTY I WERYFIKACJA</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Audyty i Weryfikacja Systemu HACCP</h2>
+
+    <div class="alert alert-info">
+      Regularnie przeprowadzaj audyty wewnętrzne w celu weryfikacji skuteczności systemu HACCP.
+    </div>
+
+    <div class="form-section">
+      <h3>Rejestr audytów</h3>
+
+      <table id="audytyTable">
+        <thead>
+          <tr>
+            <th>Data audytu</th>
+            <th>Typ (wewnętrzny/zewnętrzny)</th>
+            <th>Zakres</th>
+            <th>Audytor</th>
+            <th>Wynik</th>
+            <th>Uwagi</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="date" class="table-input"></td>
+            <td><input type="text" class="table-input" placeholder="wewnętrzny/zewnętrzny"></td>
+            <td><input type="text" class="table-input" placeholder="Cały system HACCP"></td>
+            <td><input type="text" class="table-input" placeholder="Imię i nazwisko"></td>
+            <td><input type="text" class="table-input" placeholder="pozytywny/negatywny"></td>
+            <td><input type="text" class="table-input" placeholder="Stwierdzone uchybienia"></td>
+            <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" onclick="addAudytyRow()">+ Dodaj audyt</button>
+      <button type="button" onclick="saveAudyty()">Zapisz rejestr audytów</button>
+      <button type="button" class="secondary" onclick="HaccpApp.exportData('audyty_table')">Eksportuj</button>
+      <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+    </div>
+
+    <div class="form-section">
+      <form id="audytyForm">
+        <div class="form-group">
+          <label for="harmonogram">Harmonogram audytów wewnętrznych:</label>
+          <textarea id="harmonogram" name="harmonogram" rows="4" placeholder="Zaplanowane daty audytów wewnętrznych..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="procedura">Procedura przeprowadzania audytów:</label>
+          <textarea id="procedura" name="procedura" rows="6" placeholder="Opisz procedurę przeprowadzania audytów wewnętrznych..."></textarea>
+        </div>
+
+        <button type="submit">Zapisz plan i procedury</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    function addAudytyRow() {
+      const table = document.getElementById('audytyTable');
+      const tbody = table.querySelector('tbody');
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td><input type="date" class="table-input"></td>
+        <td><input type="text" class="table-input" placeholder="Typ"></td>
+        <td><input type="text" class="table-input" placeholder="Zakres"></td>
+        <td><input type="text" class="table-input" placeholder="Audytor"></td>
+        <td><input type="text" class="table-input" placeholder="Wynik"></td>
+        <td><input type="text" class="table-input" placeholder="Uwagi"></td>
+        <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+      `;
+    }
+
+    function saveAudyty() {
+      HaccpApp.saveTable('audytyTable', 'audyty');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('audytyForm', 'audyty');
+      HaccpApp.loadTable('audytyTable', 'audyty', 6);
+    });
+  </script>
+</body>
+</html>

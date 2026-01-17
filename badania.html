@@ -1,9 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Badania</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Badania</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Plan i Rejestr Badań - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>PLAN I REJESTR BADAŃ</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Plan i Rejestr Badań</h2>
+
+    <div class="alert alert-info">
+      Dokumentuj wszystkie badania laboratoryjne produktów, surowców, środowiska produkcji oraz powierzchni kontaktowych.
+    </div>
+
+    <div class="form-section">
+      <h3>Rejestr badań</h3>
+
+      <table id="badaniaTable">
+        <thead>
+          <tr>
+            <th>Data pobrania próbki</th>
+            <th>Rodzaj badania</th>
+            <th>Próbka</th>
+            <th>Laboratorium</th>
+            <th>Data wyniku</th>
+            <th>Wynik</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="date" class="table-input"></td>
+            <td><input type="text" class="table-input" placeholder="mikrobiologiczne/fizykochemiczne"></td>
+            <td><input type="text" class="table-input" placeholder="Produkt gotowy/surowiec"></td>
+            <td><input type="text" class="table-input" placeholder="Nazwa laboratorium"></td>
+            <td><input type="date" class="table-input"></td>
+            <td><input type="text" class="table-input" placeholder="zgodny/niezgodny"></td>
+            <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" onclick="addBadaniaRow()">+ Dodaj badanie</button>
+      <button type="button" onclick="saveBadania()">Zapisz rejestr badań</button>
+      <button type="button" class="secondary" onclick="HaccpApp.exportData('badania_table')">Eksportuj</button>
+      <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+    </div>
+
+    <div class="form-section">
+      <form id="badaniaForm">
+        <div class="form-group">
+          <label for="plan_badan">Roczny plan badań:</label>
+          <textarea id="plan_badan" name="plan_badan" rows="6" placeholder="Rodzaje badań, częstotliwość, harmonogram..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="laboratorium">Współpracujące laboratoria:</label>
+          <textarea id="laboratorium" name="laboratorium" rows="3" placeholder="Wykaz akredytowanych laboratoriów, dane kontaktowe..."></textarea>
+        </div>
+
+        <button type="submit">Zapisz plan badań</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    function addBadaniaRow() {
+      const table = document.getElementById('badaniaTable');
+      const tbody = table.querySelector('tbody');
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td><input type="date" class="table-input"></td>
+        <td><input type="text" class="table-input" placeholder="Rodzaj"></td>
+        <td><input type="text" class="table-input" placeholder="Próbka"></td>
+        <td><input type="text" class="table-input" placeholder="Laboratorium"></td>
+        <td><input type="date" class="table-input"></td>
+        <td><input type="text" class="table-input" placeholder="Wynik"></td>
+        <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+      `;
+    }
+
+    function saveBadania() {
+      HaccpApp.saveTable('badaniaTable', 'badania');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('badaniaForm', 'badania');
+      HaccpApp.loadTable('badaniaTable', 'badania', 6);
+    });
+  </script>
+</body>
+</html>

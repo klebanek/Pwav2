@@ -1,9 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Schemat</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Schemat</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Schemat Technologiczny - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>SCHEMAT TECHNOLOGICZNY</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Schemat Technologiczny Produkcji</h2>
+
+    <div class="alert alert-info">
+      Opisz wszystkie etapy procesu produkcyjnego od przyjęcia surowców do wydania produktu gotowego.
+    </div>
+
+    <div class="form-section">
+      <h3>Etapy procesu produkcyjnego</h3>
+
+      <table id="schematTable">
+        <thead>
+          <tr>
+            <th>Lp.</th>
+            <th>Etap procesu</th>
+            <th>Opis</th>
+            <th>Parametry (temp., czas, itp.)</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><input type="text" class="table-input" placeholder="np. Przyjęcie surowców"></td>
+            <td><input type="text" class="table-input" placeholder="Kontrola surowców od dostawców"></td>
+            <td><input type="text" class="table-input" placeholder="Temp. 0-4°C"></td>
+            <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" onclick="addSchematRow()">+ Dodaj etap</button>
+      <button type="button" onclick="saveSchemat()">Zapisz schemat</button>
+      <button type="button" class="secondary" onclick="HaccpApp.exportData('schemat_table')">Eksportuj</button>
+      <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+    </div>
+
+    <div class="form-section">
+      <form id="schematForm">
+        <div class="form-group">
+          <label for="uwagi_schemat">Uwagi ogólne do schematu:</label>
+          <textarea id="uwagi_schemat" name="uwagi_schemat" rows="4" placeholder="Dodatkowe informacje o procesie produkcyjnym..."></textarea>
+        </div>
+        <button type="submit">Zapisz uwagi</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    let rowCounter = 1;
+
+    function addSchematRow() {
+      const table = document.getElementById('schematTable');
+      const tbody = table.querySelector('tbody');
+      rowCounter++;
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td>${rowCounter}</td>
+        <td><input type="text" class="table-input" placeholder="Etap procesu"></td>
+        <td><input type="text" class="table-input" placeholder="Opis"></td>
+        <td><input type="text" class="table-input" placeholder="Parametry"></td>
+        <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+      `;
+    }
+
+    function saveSchemat() {
+      HaccpApp.saveTable('schematTable', 'schemat');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('schematForm', 'schemat');
+      HaccpApp.loadTable('schematTable', 'schemat', 4);
+      // Policz istniejące wiersze
+      rowCounter = document.querySelectorAll('#schematTable tbody tr').length;
+    });
+  </script>
+</body>
+</html>

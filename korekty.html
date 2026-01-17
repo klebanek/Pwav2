@@ -1,9 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Korekty</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Korekty</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Działania Korygujące - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>DZIAŁANIA KORYGUJĄCE</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Działania Korygujące i Zapobiegawcze</h2>
+
+    <div class="alert alert-warning">
+      Rejestruj wszystkie niezgodności oraz podjęte działania korygujące.
+    </div>
+
+    <div class="form-section">
+      <h3>Rejestr działań korygujących</h3>
+
+      <table id="korektyTable">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>CCP / Etap</th>
+            <th>Wykryta niezgodność</th>
+            <th>Podjęte działanie</th>
+            <th>Osoba odpowiedzialna</th>
+            <th>Data zamknięcia</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="date" class="table-input"></td>
+            <td><input type="text" class="table-input" placeholder="CCP-1"></td>
+            <td><input type="text" class="table-input" placeholder="Opis niezgodności"></td>
+            <td><input type="text" class="table-input" placeholder="Podjęte działanie"></td>
+            <td><input type="text" class="table-input" placeholder="Inicjały"></td>
+            <td><input type="date" class="table-input"></td>
+            <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" onclick="addKorektyRow()">+ Dodaj działanie korygujące</button>
+      <button type="button" onclick="saveKorekty()">Zapisz rejestr</button>
+      <button type="button" class="secondary" onclick="HaccpApp.exportData('korekty_table')">Eksportuj</button>
+      <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+    </div>
+
+    <div class="form-section">
+      <form id="korektyForm">
+        <div class="form-group">
+          <label for="procedury">Procedury postępowania w przypadku niezgodności:</label>
+          <textarea id="procedury" name="procedury" rows="6" placeholder="Opisz procedury postępowania w przypadku wykrycia niezgodności w CCP..."></textarea>
+        </div>
+        <button type="submit">Zapisz procedury</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    function addKorektyRow() {
+      const table = document.getElementById('korektyTable');
+      const tbody = table.querySelector('tbody');
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td><input type="date" class="table-input"></td>
+        <td><input type="text" class="table-input" placeholder="CCP/Etap"></td>
+        <td><input type="text" class="table-input" placeholder="Niezgodność"></td>
+        <td><input type="text" class="table-input" placeholder="Działanie"></td>
+        <td><input type="text" class="table-input" placeholder="Inicjały"></td>
+        <td><input type="date" class="table-input"></td>
+        <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+      `;
+    }
+
+    function saveKorekty() {
+      HaccpApp.saveTable('korektyTable', 'korekty');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('korektyForm', 'korekty');
+      HaccpApp.loadTable('korektyTable', 'korekty', 6);
+
+      // Ustaw dzisiejszą datę
+      const firstDateInput = document.querySelector('#korektyTable tbody tr:first-child input[type="date"]');
+      if (firstDateInput && !firstDateInput.value) {
+        firstDateInput.value = new Date().toISOString().split('T')[0];
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,9 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Ghp Gmp</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Ghp Gmp</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Program GHP/GMP - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>PROGRAM GHP/GMP</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Program Dobrej Praktyki Higienicznej i Produkcyjnej (GHP/GMP)</h2>
+
+    <div class="alert alert-info">
+      GHP (Good Hygienic Practice) i GMP (Good Manufacturing Practice) to podstawa systemu HACCP.
+    </div>
+
+    <div class="form-section">
+      <form id="ghpGmpForm">
+        <div class="form-group">
+          <label for="higiena_osobista">Higiena osobista pracowników:</label>
+          <textarea id="higiena_osobista" name="higiena_osobista" rows="4" placeholder="Opisz wymagania dotyczące higieny osobistej..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="odzież">Odzież ochronna:</label>
+          <textarea id="odzież" name="odzież" rows="3" placeholder="Wymagania dotyczące odzieży roboczej i ochronnej..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="mycie_dezynfekcja">Procedury mycia i dezynfekcji:</label>
+          <textarea id="mycie_dezynfekcja" name="mycie_dezynfekcja" rows="4" placeholder="Opisz procedury czyszczenia i dezynfekcji powierzchni, sprzętu..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="kontrola_szkodnikow">Kontrola szkodników:</label>
+          <textarea id="kontrola_szkodnikow" name="kontrola_szkodnikow" rows="4" placeholder="Program deratyzacji, dezynsekcji..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="woda">Jakość wody:</label>
+          <textarea id="woda" name="woda" rows="3" placeholder="Źródło wody, badania, procedury kontroli..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="odpady">Postępowanie z odpadami:</label>
+          <textarea id="odpady" name="odpady" rows="3" placeholder="Segregacja, przechowywanie, usuwanie odpadów..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="utrzymanie_porządku">Utrzymanie porządku i czystości:</label>
+          <textarea id="utrzymanie_porządku" name="utrzymanie_porządku" rows="4" placeholder="Harmonogramy sprzątania, osoby odpowiedzialne..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="wentylacja">Wentylacja i klimatyzacja:</label>
+          <textarea id="wentylacja" name="wentylacja" rows="3" placeholder="Systemy wentylacji, konserwacja filtrów..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="oswietlenie">Oświetlenie:</label>
+          <textarea id="oswietlenie" name="oswietlenie" rows="2" placeholder="Wymagania dotyczące oświetlenia w różnych strefach..."></textarea>
+        </div>
+
+        <button type="submit">Zapisz program GHP/GMP</button>
+        <button type="button" class="secondary" onclick="HaccpApp.exportData('ghp_gmp')">Eksportuj</button>
+        <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('ghpGmpForm', 'ghp_gmp');
+    });
+  </script>
+</body>
+</html>
