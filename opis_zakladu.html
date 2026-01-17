@@ -1,9 +1,119 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Opis Zakladu</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Opis Zakladu</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Opis Zakładu - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>OPIS ZAKŁADU</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Opis Zakładu</h2>
+
+    <div class="form-section">
+      <form id="opisZakladuForm">
+        <div class="form-group">
+          <label for="nazwa">Nazwa zakładu:</label>
+          <input type="text" id="nazwa" name="nazwa" placeholder="Pełna nazwa zakładu">
+        </div>
+
+        <div class="form-group">
+          <label for="adres">Adres:</label>
+          <input type="text" id="adres" name="adres" placeholder="Ulica, numer">
+        </div>
+
+        <div class="form-group">
+          <label for="kod_miasto">Kod pocztowy i miasto:</label>
+          <input type="text" id="kod_miasto" name="kod_miasto" placeholder="00-000 Miasto">
+        </div>
+
+        <div class="form-group">
+          <label for="nip">NIP:</label>
+          <input type="text" id="nip" name="nip" placeholder="000-000-00-00">
+        </div>
+
+        <div class="form-group">
+          <label for="regon">REGON:</label>
+          <input type="text" id="regon" name="regon" placeholder="000000000">
+        </div>
+
+        <div class="form-group">
+          <label for="tel">Telefon:</label>
+          <input type="tel" id="tel" name="tel" placeholder="+48 000 000 000">
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" placeholder="kontakt@zaklad.pl">
+        </div>
+
+        <div class="form-group">
+          <label for="wlasciciel">Właściciel / Zarządzający:</label>
+          <input type="text" id="wlasciciel" name="wlasciciel" placeholder="Imię i nazwisko">
+        </div>
+
+        <div class="form-group">
+          <label for="profil">Profil działalności:</label>
+          <textarea id="profil" name="profil" rows="4" placeholder="Opisz rodzaj działalności zakładu (produkcja, przetwórstwo, gastronomia, itp.)..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="produkty">Główne produkty/usługi:</label>
+          <textarea id="produkty" name="produkty" rows="4" placeholder="Wymień główne produkty lub usługi świadczone przez zakład..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="powierzchnia">Powierzchnia zakładu (m²):</label>
+          <input type="number" id="powierzchnia" name="powierzchnia" placeholder="np. 500">
+        </div>
+
+        <div class="form-group">
+          <label for="zatrudnienie">Liczba pracowników:</label>
+          <input type="number" id="zatrudnienie" name="zatrudnienie" placeholder="np. 10">
+        </div>
+
+        <div class="form-group">
+          <label for="godziny_pracy">Godziny pracy:</label>
+          <input type="text" id="godziny_pracy" name="godziny_pracy" placeholder="np. 6:00-22:00">
+        </div>
+
+        <div class="form-group">
+          <label for="infrastruktura">Opis infrastruktury:</label>
+          <textarea id="infrastruktura" name="infrastruktura" rows="6" placeholder="Opisz infrastrukturę zakładu (budynki, pomieszczenia, urządzenia)..."></textarea>
+        </div>
+
+        <button type="submit">Zapisz opis zakładu</button>
+        <button type="button" class="secondary" onclick="HaccpApp.exportData('opis_zakladu')">Eksportuj do JSON</button>
+        <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+      </form>
+    </div>
+
+    <div class="alert alert-info">
+      Dane są automatycznie zapisywane w przeglądarce i dostępne offline.
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('opisZakladuForm', 'opis_zakladu');
+    });
+  </script>
+</body>
+</html>

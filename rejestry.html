@@ -1,9 +1,108 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Rejestry</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Rejestry</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Rejestry i Zapisy - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>REJESTRY I ZAPISY</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Rejestry i Zapisy</h2>
+
+    <div class="form-section">
+      <h3>Dziennik monitoringu CCP</h3>
+
+      <table id="rejestryTable">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Godzina</th>
+            <th>CCP</th>
+            <th>Pomiar</th>
+            <th>Wartość</th>
+            <th>Osoba kontrolująca</th>
+            <th>Akcja</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="date" class="table-input"></td>
+            <td><input type="time" class="table-input"></td>
+            <td><input type="text" class="table-input" placeholder="CCP-1"></td>
+            <td><input type="text" class="table-input" placeholder="Temperatura"></td>
+            <td><input type="text" class="table-input" placeholder="75°C"></td>
+            <td><input type="text" class="table-input" placeholder="Inicjały"></td>
+            <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" onclick="addRejestryRow()">+ Dodaj wpis</button>
+      <button type="button" onclick="saveRejestry()">Zapisz rejestry</button>
+      <button type="button" class="secondary" onclick="HaccpApp.exportData('rejestry_table')">Eksportuj</button>
+      <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+    </div>
+
+    <div class="form-section">
+      <h3>Uwagi ogólne</h3>
+      <form id="rejestryForm">
+        <div class="form-group">
+          <label for="uwagi">Uwagi dotyczące monitoringu:</label>
+          <textarea id="uwagi" name="uwagi" rows="6" placeholder="Wprowadź uwagi dotyczące prowadzonych rejestrów..."></textarea>
+        </div>
+        <button type="submit">Zapisz uwagi</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    function addRejestryRow() {
+      const table = document.getElementById('rejestryTable');
+      const tbody = table.querySelector('tbody');
+      const row = tbody.insertRow();
+      row.innerHTML = `
+        <td><input type="date" class="table-input"></td>
+        <td><input type="time" class="table-input"></td>
+        <td><input type="text" class="table-input" placeholder="CCP"></td>
+        <td><input type="text" class="table-input" placeholder="Pomiar"></td>
+        <td><input type="text" class="table-input" placeholder="Wartość"></td>
+        <td><input type="text" class="table-input" placeholder="Inicjały"></td>
+        <td><button type="button" onclick="deleteTableRow(this)">Usuń</button></td>
+      `;
+    }
+
+    function saveRejestry() {
+      HaccpApp.saveTable('rejestryTable', 'rejestry');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('rejestryForm', 'rejestry');
+      HaccpApp.loadTable('rejestryTable', 'rejestry', 6);
+
+      // Ustaw dzisiejszą datę w pierwszym wierszu
+      const firstDateInput = document.querySelector('#rejestryTable tbody tr:first-child input[type="date"]');
+      if (firstDateInput && !firstDateInput.value) {
+        firstDateInput.value = new Date().toISOString().split('T')[0];
+      }
+    });
+  </script>
+</body>
+</html>

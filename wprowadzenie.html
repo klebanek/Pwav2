@@ -1,9 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="UTF-8"><title>Wprowadzenie</title></head>
-<body style="font-family:'Segoe UI',sans-serif;padding:40px;text-align:center;">
-<h2>Wprowadzenie</h2>
-<p>Tutaj możesz dodać zawartość tej sekcji.</p>
-<p><a href="centrum.html" style="color:#007380;font-weight:bold;">&larr; Wróć do centrum</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007380">
+  <title>Wprowadzenie do Dokumentacji - HACCP</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>INOVIT</h1>
+    <p>WPROWADZENIE DO DOKUMENTACJI HACCP</p>
+  </header>
+
+  <main>
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+
+    <h2>Wprowadzenie do Dokumentacji HACCP</h2>
+
+    <div class="form-section">
+      <form id="wprowadzenieForm">
+        <div class="form-group">
+          <label for="cel">Cel dokumentacji HACCP:</label>
+          <textarea id="cel" name="cel" rows="4" placeholder="Opisz cel wdrożenia systemu HACCP w zakładzie..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="zakres">Zakres stosowania:</label>
+          <textarea id="zakres" name="zakres" rows="4" placeholder="Określ zakres stosowania systemu HACCP (np. produkty, procesy)..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="polityka">Polityka jakości i bezpieczeństwa żywności:</label>
+          <textarea id="polityka" name="polityka" rows="4" placeholder="Przedstaw politykę zakładu w zakresie bezpieczeństwa żywności..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="zespol">Skład zespołu HACCP:</label>
+          <textarea id="zespol" name="zespol" rows="4" placeholder="Wymień członków zespołu HACCP oraz ich role..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="definicje">Podstawowe definicje i skróty:</label>
+          <textarea id="definicje" name="definicje" rows="6" placeholder="Zdefiniuj kluczowe pojęcia używane w dokumentacji..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="data_wdrozenia">Data wdrożenia systemu HACCP:</label>
+          <input type="date" id="data_wdrozenia" name="data_wdrozenia">
+        </div>
+
+        <div class="form-group">
+          <label for="data_aktualizacji">Data ostatniej aktualizacji:</label>
+          <input type="date" id="data_aktualizacji" name="data_aktualizacji">
+        </div>
+
+        <button type="submit">Zapisz wprowadzenie</button>
+        <button type="button" class="secondary" onclick="HaccpApp.exportData('wprowadzenie')">Eksportuj do JSON</button>
+        <button type="button" class="secondary" onclick="HaccpApp.printPage()">Drukuj</button>
+      </form>
+    </div>
+
+    <div class="alert alert-info">
+      Dane są automatycznie zapisywane w przeglądarce i dostępne offline.
+    </div>
+
+    <a class="back-link" href="centrum.html">&larr; Wróć do centrum</a>
+  </main>
+
+  <footer>
+    INOVIT © 2025 | e-Segregator HACCP
+  </footer>
+
+  <script src="./js/app.js"></script>
+  <script>
+    // Inicjalizacja auto-zapisu
+    document.addEventListener('DOMContentLoaded', () => {
+      HaccpApp.autoSaveForm('wprowadzenieForm', 'wprowadzenie');
+      // Ustaw dzisiejszą datę jako domyślną dla ostatniej aktualizacji
+      const dataAktualizacji = document.getElementById('data_aktualizacji');
+      if (!dataAktualizacji.value) {
+        dataAktualizacji.value = new Date().toISOString().split('T')[0];
+      }
+    });
+  </script>
+</body>
+</html>
